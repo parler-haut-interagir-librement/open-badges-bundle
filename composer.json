@@ -20,9 +20,9 @@
     "homepage": "https://ph-il.ca",
     "require": {
         "php": ">=8.5",
-        "phil/open-badges": "^0.4.1@dev",
-        "phil/safe-http": "^0.2.5@dev",
-        "phil/url": "^0.1.2@dev",
+        "phil/open-badges": "^0.5@dev",
+        "phil/safe-http": "^0.3.0@dev",
+        "phil/url": "^0.1.6@dev",
         "psr/clock": "^1.0",
         "symfony/cache-contracts": "^3.8",
         "symfony/config": "^8.2",
