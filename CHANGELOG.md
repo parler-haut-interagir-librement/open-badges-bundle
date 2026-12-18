@@ -6,6 +6,16 @@ All notable changes to `phil/open-badges-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.10-alpha - 2026-12-18
+
+### Changed
+
+- Accepts `phil/url` 0.3, the minor version its main branch opens, as well as 0.2.
+
+### Security
+
+- Requires `phil/open-badges` 0.6.0-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.9-alpha - 2026-12-16
 
 ### Changed
