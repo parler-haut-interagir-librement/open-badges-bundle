@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=adf8a62b5ba3090c9037ea728d8efbc6ed080b685408ceaf243d7249ced5ac73 -->
+<!-- phil-dev source-sha256=cc8ff60623c438bc076388253e881ee9c97227d331cffb03875dfb49b6c2368e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,40 @@
 Tous les changements notables de `phil/open-badges-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-26
+
+### Ajouté
+
+- L'option `public_origin`, l'adresse canonique du site dans les URL que signent les attestations ; par défaut,
+  l'origine d'`issuer.id`. `Infrastructure\Routing\PublicOrigin` les génère.
+- `CheckResult::$message` et `$parameters`, la clé de traduction d'un refus de la page de vérification et ses
+  paramètres. Un gabarit qui remplace la page et affiche `result.reason` garde le texte anglais.
+
+### Modifié
+
+- `StatusListUrls` et l'`id` des listes d'état servies nomment l'adresse canonique du site au lieu de l'hôte de la
+  requête. Si des attestations ont été signées à une autre adresse du site, réglez `public_origin` sur elle : un
+  vérificateur peut exiger que l'`id` de la liste soit l'URL écrite dans l'attestation.
+- Les dépendances de développement acceptent `phil/rate-limit-bundle` 0.4, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.3.3.
+- Accepte `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.1.
+
+### Corrigé
+
+- La page de vérification dit en français, sur une page française, que rien n'a été donné, que l'image ne contient
+  aucune attestation, ou qu'un fichier ou un texte est trop grand : ces quatre refus étaient toujours en anglais.
+
+### Sécurité
+
+- L'adresse de la liste d'état signée dans une attestation ne vient plus de l'en-tête `Host` de la requête. Sur un site
+  qui ne règle pas `framework.trusted_hosts`, un hôte falsifié était signé dans l'attestation, dont la révocation était
+  ensuite lue à cette adresse.
+- Exige `phil/open-badges` 0.7.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées. La page de vérification et le vérificateur refusent un document sécurisé par une preuve Data Integrity dont
+  les clés pourraient dire autre chose que ce que son émetteur a signé : un contexte écrit dans le document, `@id` à
+  côté d'`id`, ou une propriété connue sous son IRI complet, qui montrait comme valide un badge révoqué. Les
+  [notes de mise à niveau](UPGRADE.fr.md) donnent les étapes pour une application qui a ses propres termes.
 
 ## 0.1.11-alpha - 2026-12-22
 
